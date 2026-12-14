@@ -4,235 +4,376 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI-TECHNOCRATS | Intelligent Systems, Python &amp; Networking</title>
+  <title>Ai-Technocrats | Intelligent Future, Engineered Today</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Space Grotesk & Inter -->
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Ico
-ns -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Chart.js (with graceful fallback handled in JS) -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <script>
-    if (typeof tailwind !== 'undefined') {
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', 'system-ui', 'sans-serif'],
-              display: ['Space Grotesk', 'system-ui', 'sans-serif'],
-            },
-            colors: {
-              obsidian: '#050816',
-              midnight: '#0B1120',
-            },
-            animation: {
-              'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-              'float': 'float 6s ease-in-out infinite',
-            },
-            keyframes: {
-              float: {
-                '0%, 100%': { transform: 'translateY(0px)' },
-                '50%': { transform: 'translateY(-8px)' }
-              }
-            }
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
           }
         }
-      };
-    }
+      }
+    };
   </script>
 
   <style>
-    /* Base Dark Futuristic Theme */
-    html, body {
-      background-color: #050816;
-      color: #F1F5F9;
-      overflow-x: hidden;
+    /* Pure CSS dark AI-themed gradient background (NO canvas, NO fixed overlays) */
+    body {
+      min-height: 100vh;
       margin: 0;
-      padding: 0;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.22), transparent 38%),
+        radial-gradient(circle at 85% 12%, rgba(34, 211, 238, 0.18), transparent 36%),
+        radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.18), transparent 42%),
+        linear-gradient(160deg, #040714 0%, #090e24 45%, #060a1b 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
     }
 
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #050816; }
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #06B6D4, #8B5CF6);
-      border-radius: 9999px;
+    /* Guarantee every interactive element receives clicks normally */
+    a, button, input, select, textarea {
+      pointer-events: auto;
+      position: relative;
+      z-index: 1;
     }
 
-    /* Non-blocking animated neural background canvas */
-    #neural-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
+    /* Glassmorphism cards */
+    .glass {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
     }
 
-    /* Ambient Glow Blobs */
-    .ambient-glow {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.22;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* Glassmorphism Cards */
-    .glass-card {
-      background: rgba(11, 17, 32, 0.68);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    .glass-hover {
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .glass-card:hover {
-      border-color: rgba(34, 211, 238, 0.35);
-      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.14);
+
+    .glass-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 14px 36px rgba(34, 211, 238, 0.14);
     }
 
-    .glass-nav {
-      background: rgba(5, 8, 22, 0.82);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    /* Glowing Gradient Typography */
-    .text-gradient {
-      background: linear-gradient(135deg, #22D3EE 0%, #818CF8 50%, #C084FC 100%);
+    /* Neon gradient text */
+    .gradient-text {
+      background: linear-gradient(90deg, #22d3ee, #60a5fa, #a78bfa);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    /* Primary Glow Button */
-    .btn-glow {
-      background: linear-gradient(135deg, #06B6D4 0%, #6366F1 55%, #8B5CF6 100%);
-      box-shadow: 0 0 22px rgba(99, 102, 241, 0.38);
+    /* Primary neon button */
+    .btn-neon {
+      background: linear-gradient(135deg, #06b6d4, #6366f1);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn-glow:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 32px rgba(6, 182, 212, 0.55);
+
+    .btn-neon:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.5);
     }
 
-    /* Always visible fallback safe reveal */
-    .reveal {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+    /* Toast notification */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .reveal-animate {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    .reveal-animate.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Filter Pill Active State */
-    .pill-active {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.28), rgba(139, 92, 246, 0.28)) !important;
-      border-color: rgba(34, 211, 238, 0.6) !important;
-      color: #FFFFFF !important;
+    .toast-anim {
+      animation: fadeUp 0.25s ease forwards;
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <!-- Main Content Wrapper -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16 sm:space-y-24">
 
-  <!-- Animated Neural Network Canvas -->
-  <canvas id="neural-canvas"></canvas>
-
-  <!-- Ambient Glow Blobs -->
-  <div class="ambient-glow w-96 h-96 bg-cyan-500 top-[-10%] left-[-8%] animate-pulse-slow"></div>
-  <div class="ambient-glow w-[28rem] h-[28rem] bg-violet-600 bottom-[10%] right-[-10%] animate-pulse-slow"></div>
-  <div class="ambient-glow w-80 h-80 bg-indigo-500 top-[45%] left-[35%] animate-pulse-slow"></div>
-
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
-
-  <!-- 1. STICKY NAVBAR -->
-  <header class="glass-nav fixed top-0 left-0 right-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <!-- Custom Glowing SVG AI Logo -->
-      <a href="#home" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-600/20 border border-cyan-400/40 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-          <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AI-Technocrats Logo">
+    <!-- ================= 1) HERO, CUSTOM SVG AI LOGO & ABOUT US ================= -->
+    <section id="about" class="text-center space-y-8">
+      <!-- Custom SVG AI Logo -->
+      <div class="flex flex-col items-center justify-center gap-4">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 border border-cyan-400/45 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ai-Technocrats Logo">
             <defs>
-              <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#22D3EE" />
-                <stop offset="1" stop-color="#A855F7" />
+              <linearGradient id="aiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="50%" stop-color="#60a5fa" />
+                <stop offset="100%" stop-color="#a78bfa" />
               </linearGradient>
             </defs>
-            <polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" stroke="url(#logoGrad)" stroke-width="2" fill="rgba(6,182,212,0.1)" />
-            <circle cx="20" cy="11" r="2.5" fill="#22D3EE" />
-            <circle cx="12" cy="24" r="2.5" fill="#818CF8" />
-            <circle cx="28" cy="24" r="2.5" fill="#C084FC" />
-            <circle cx="20" cy="20" r="3" fill="#FFFFFF" />
-            <line x1="20" y1="11" x2="20" y2="20" stroke="url(#logoGrad)" stroke-width="1.5" />
-            <line x1="12" y1="24" x2="20" y2="20" stroke="url(#logoGrad)" stroke-width="1.5" />
-            <line x1="28" y1="24" x2="20" y2="20" stroke="url(#logoGrad)" stroke-width="1.5" />
-            <line x1="12" y1="24" x2="28" y2="24" stroke="url(#logoGrad)" stroke-width="1" stroke-dasharray="2 2" />
+            <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="url(#aiGrad)" stroke-width="3" fill="rgba(15,23,42,0.8)" />
+            <circle cx="32" cy="19" r="3.4" fill="#22d3ee" />
+            <circle cx="20" cy="41" r="3.4" fill="#60a5fa" />
+            <circle cx="44" cy="41" r="3.4" fill="#a78bfa" />
+            <circle cx="32" cy="33" r="4.5" fill="url(#aiGrad)" />
+            <path d="M32 19L32 33M20 41L32 33M44 41L32 33M20 41L44 41" stroke="url(#aiGrad)" stroke-width="2.2" stroke-linecap="round" />
           </svg>
         </div>
-        <div>
-          <span class="font-display font-bold text-lg tracking-tight text-white">AI-<span class="text-gradient">TECHNOCRATS</span></span>
-          <span class="block text-[10px] uppercase tracking-[0.22em] text-cyan-400/80 -mt-1">Neural Collective</span>
+
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-cyan-400/30 text-xs sm:text-sm text-cyan-200">
+          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+          AI • Machine Learning • Python • Networking
+        </span>
+      </div>
+
+      <div class="max-w-3xl mx-auto space-y-4">
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight">
+          <span class="gradient-text">Ai-Technocrats</span>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          We are a passionate collective of developers, Python programmers, networking specialists, and AI creators building intelligent software, machine learning models, and automated systems that solve real-world problems.
+        </p>
+      </div>
+
+      <!-- About Us: Mission & Vision Cards -->
+      <div class="grid md:grid-cols-2 gap-5 text-left max-w-5xl mx-auto pt-2">
+        <div class="glass glass-hover rounded-2xl p-6 border-l-4 border-cyan-400">
+          <h2 class="font-display text-xl font-bold text-white mb-2">About Us & Mission</h2>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Ai-Technocrats bridges innovation with hands-on engineering. Our mission is to empower learners and builders through clean Python architectures, practical AI/ML tools, and reliable computer networking solutions.
+          </p>
         </div>
-      </a>
-
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-        <a href="#home" class="hover:text-cyan-400 transition-colors">Home</a>
-        <a href="#team" class="hover:text-cyan-400 transition-colors">Team</a>
-        <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
-        <a href="#analytics" class="hover:text-cyan-400 transition-colors">Analytics</a>
-        <a href="#ml-lab" class="hover:text-cyan-400 transition-colors">ML Lab</a>
-        <a href="#collab" class="hover:text-cyan-400 transition-colors">Collab</a>
-        <a href="#feedback" class="hover:text-cyan-400 transition-colors">Feedback</a>
-      </nav>
-
-      <!-- Admin & Mobile Menu Controls -->
-      <div class="flex items-center gap-3">
-        <button id="nav-admin-btn" type="button" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-violet-500/20 border border-white/10 hover:border-violet-400/40 text-xs font-semibold text-slate-200 transition-all">
-          <i class="fa-solid fa-lock text-violet-400"></i>
-          <span>Admin</span>
-        </button>
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-cyan-400">
-          <i class="fa-solid fa-bars text-lg"></i>
-        </button>
+        <div class="glass glass-hover rounded-2xl p-6 border-l-4 border-violet-400">
+          <h2 class="font-display text-xl font-bold text-white mb-2">Our Vision</h2>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            To cultivate a collaborative tech ecosystem where creative minds unite to push the boundaries of Artificial Intelligence, predictive analytics, and intelligent automation.
+          </p>
+        </div>
       </div>
-    </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 pt-2 border-t border-white/10 bg-[#050816]/95 backdrop-blur-xl">
-      <div class="flex flex-col gap-2 text-sm font-medium text-slate-300">
-        <a href="#home" class="mobile-link px-3 py-2 rounded-lg hover:bg-white/5 hover:text-cyan-400">Home</a>
-        <a href="#team" class="mobile-link px-3 py-2 rounded-lg hover:bg-white/5 hover:text-cyan-400">Team Members</a>
-        <a href="#about" class="mobile-link px-3 py-2 rounded-lg hover:bg-white/5 hover:text-cyan-400">About Us</a>
-        <a href="#analytics" class="mobile-link px-3 py-2 rounded-lg hover:bg-white/5 hover:text-cyan-400">Analytics</a>
-        <a href="#ml-lab" class="mobile-link px-3 py-2 rounded-lg hover:bg-white/5 hover:text-cyan-400">ML Lab</a>
-        <a href="#collab" class="mobile-link px-3 py-2 rounded-lg hover:bg-white/5 hover:text-cyan-400">Collaborate</a>
-        <a href="#feedback" class="mobile-link px-3 py-2 rounded-lg hover:bg-white/5 hover:text-cyan-400">Feedback</a>
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+        <div class="glass rounded-2xl p-4 sm:p-5">
+          <div id="stat-members" class="font-display text-3xl font-bold gradient-text">6</div>
+          <div class="text-xs text-slate-400 mt-1">Core Members</div>
+        </div>
+        <div class="glass rounded-2xl p-4 sm:p-5">
+          <div class="font-display text-3xl font-bold gradient-text">18+</div>
+          <div class="text-xs text-slate-400 mt-1">AI / ML Models</div>
+        </div>
+        <div class="glass rounded-2xl p-4 sm:p-5">
+          <div class="font-display text-3xl font-bold gradient-text">25+</div>
+          <div class="text-xs text-slate-400 mt-1">Python & Net Tools</div>
+        </div>
+        <div class="glass rounded-2xl p-4 sm:p-5">
+          <div class="font-display text-3xl font-bold gradient-text">Open</div>
+          <div class="text-xs text-slate-400 mt-1">Global Collabs</div>
+        </div>
       </div>
-    </div>
-  </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="relative z-10">
+      <!-- Simple inline quick-jump buttons (NOT a navbar) -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a href="#team" class="px-5 py-2.5 rounded-xl font-semibold text-sm text-white btn-neon">Meet the Team</a>
+        <a href="#ml-project" class="px-5 py-2.5 rounded-xl font-semibold text-sm glass border border-cyan-400/35 text-cyan-200 hover:bg-cyan-500/15 transition">Bill Predictor ML</a>
+        <a href="#collab" class="px-5 py-2.5 rounded-xl font-semibold text-sm glass border border-violet-400/35 text-violet-200 hover:bg-violet-500/15 transition">Collab With Us</a>
+        <a href="#admin" class="px-5 py-2.5 rounded-xl font-semibold text-sm glass border border-slate-500/40 text-slate-200 hover:bg-slate-800/60 transition">Admin Panel</a>
+      </div>
+    </section>
 
-    <!-- 2. HERO SECTION -->
-    <section id="home" class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div class="text-center max-w-4xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-medium tracking-wide mb-6 animate-float">
+    <!-- ================= 2) TEAM MEMBERS DIRECTORY ================= -->
+    <section id="team" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-cyan-400 text-xs font-semibold uppercase tracking-widest">Core Collective</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Our <span class="gradient-text">Team Members</span></h2>
+          <p class="text-slate-400 text-sm mt-1">Click Email, Call, or WhatsApp on any card to connect directly.</p>
+        </div>
+        <div class="w-full md:w-72">
+          <input id="team-search" type="text" placeholder="Search member or skill..."
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-600/60 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 transition" />
+        </div>
+      </div>
+
+      <div id="team-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ================= 3) ANALYTICS SECTION (CHART.JS) ================= -->
+    <section id="analytics" class="space-y-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-cyan-400 text-xs font-semibold uppercase tracking-widest">Data Insights</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Skills & <span class="gradient-text">Analytics</span></h2>
+        <p class="text-slate-400 text-sm mt-2">Interactive bar and doughnut charts visualizing team contributions and tech stack distribution.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass rounded-2xl p-5 sm:p-6">
+          <h3 class="font-display font-semibold text-white mb-1">Team Project Impact</h3>
+          <p class="text-xs text-slate-400 mb-4">Contribution score across current members</p>
+          <div class="relative h-64 sm:h-72">
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-5 sm:p-6">
+          <h3 class="font-display font-semibold text-white mb-1">Core Tech Stack Breakdown</h3>
+          <p class="text-xs text-slate-400 mb-4">Focus across Python, AI/ML, Networking & Web Dev</p>
+          <div class="relative h-64 sm:h-72">
+            <canvas id="pieChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4) LIVE ML PROJECT: ELECTRICITY BILL PREDICTOR ================= -->
+    <section id="ml-project" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-cyan-400 text-xs font-semibold uppercase tracking-widest">Machine Learning Lab</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Electricity Bill <span class="gradient-text">Predictor</span></h2>
+        <p class="text-slate-400 text-sm mt-2">Live Linear Regression model (y = mx + b) trained using Ordinary Least Squares.</p>
+      </div>
+
+      <div class="glass rounded-3xl p-6 sm:p-8 border border-cyan-400/25">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <!-- Controls -->
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <label for="units-input" class="block text-xs font-medium text-slate-300 mb-1.5">Units Consumed (kWh)</label>
+              <input id="units-input" type="number" min="0" max="2500" value="250"
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-900/85 border border-slate-600/60 text-white focus:outline-none focus:border-cyan-400 transition" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs text-slate-300 mb-1.5">
+                <label for="factor-input">Tariff / Appliance Multiplier</label>
+                <span id="factor-label" class="text-cyan-300 font-semibold">1.00x</span>
+              </div>
+              <input id="factor-input" type="range" min="0.8" max="1.6" step="0.05" value="1.0"
+                class="w-full accent-cyan-400 cursor-pointer" />
+            </div>
+
+            <button id="predict-btn" type="button" class="w-full py-3 rounded-xl font-semibold text-white btn-neon">
+              Predict Bill
+            </button>
+
+            <div class="rounded-2xl bg-slate-900/80 border border-slate-700/60 p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-400">Estimated Monthly Bill</span>
+                <span id="usage-tier" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">Moderate</span>
+              </div>
+              <div id="predicted-bill" class="font-display text-3xl font-bold gradient-text">₹0.00</div>
+              <p id="regression-formula" class="text-[11px] text-slate-400 font-mono">y = mx + b</p>
+              <div id="cost-breakdown" class="text-xs text-slate-300 pt-2 border-t border-slate-800 flex justify-between">
+                <span>Energy Charge: ₹0</span>
+                <span>Fixed Fee: ₹0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Regression Chart -->
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl bg-slate-950/60 border border-slate-800 p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs sm:text-sm font-semibold text-slate-200">Linear Regression Fit (Units vs. Bill)</span>
+                <span class="text-xs text-cyan-300 font-mono">R² = <span id="r2-score">0.99</span></span>
+              </div>
+              <div class="relative h-72 sm:h-80">
+                <canvas id="regressionChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5) COLLABORATION SECTION ================= -->
+    <section id="collab" class="max-w-3xl mx-auto">
+      <div class="glass rounded-3xl p-6 sm:p-10 text-center border border-cyan-400/25 space-y-5">
+        <span class="text-cyan-400 text-xs font-semibold uppercase tracking-widest">Work With Us</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold">Collaborate with <span class="gradient-text">Ai-Technocrats</span></h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+          Have an AI/ML idea, Python networking project, or hackathon invite? Reach out to us directly via email.
+        </p>
+
+        <div class="inline-block px-5 py-2.5 rounded-xl bg-slate-900/85 border border-cyan-400/35 font-mono text-sm sm:text-base text-cyan-300 break-all">
+          astrontt8@gmail.com
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="mailto:astrontt8@gmail.com?subject=Collaboration%20with%20Ai-Technocrats"
+            class="px-6 py-3 rounded-xl font-semibold text-sm text-white btn-neon">
+            Send Email
+          </a>
+          <button id="copy-email-btn" type="button"
+            class="px-6 py-3 rounded-xl font-semibold text-sm bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 hover:bg-cyan-500/25 transition">
+            Copy Email
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6) ADMIN PANEL (PASSWORD: 6886) ================= -->
+    <section id="admin" class="max-w-5xl mx-auto space-y-6">
+      <div class="text-center">
+        <span class="text-violet-400 text-xs font-semibold uppercase tracking-widest">Special Access</span>
+        <h2 class="font-display text-3xl font-bold mt-1">Admin <span class="gradient-text">Panel</span></h2>
+        <p class="text-slate-400 text-sm mt-1">Enter password to add, edit, or remove team members live.</p>
+      </div>
+
+      <!-- Locked View -->
+      <div id="admin-lock" class="glass rounded-3xl p-6 sm:p-8 max-w-md mx-auto text-center border border-violet-400/30 space-y-4">
+        <h3 class="font-display text-xl font-bold text-white">Unlock Admin Access</h3>
+        <form id="admin-login-form" class="space-y-3">
+          <input id="admin-password" type="password" placeholder="Enter 4-digit passcode" required
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-900/85 border border-slate-600/60 text-center tracking-widest text-white focus:outline-none focus:border-violet-400 transition" />
+          <button type="submit" class="w-full py-2.5 rounded-xl font-semibold text-white bg-gradient-to-r from-violet-600 to-cyan-500 hover:opacity-95 transition">
+            Unlock
+          </button>
+        </form>
+      </div>
+
+      <!-- Unlocked Dashboard -->
+      <div id="admin-dashboard" class="hidden glass rounded-3xl p-6 sm:p-8 border border-violet-400/35 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-700/60 pb-4">
+          <div>
+            <h3 class="font-display text-xl font-bold text-white">Team Manager</h3>
+            <p class="text-xs text-slate-400">Updates apply immediately and persist in localStorage.</p>
+          </div>
+          <button id="admin-logout-btn" type="button"
+            class="px-4 py-2 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-semibold hover:bg-rose-500/30 transition">
+            Lock Admin Panel
+          </button>
+        </div>
+
+        <!-- Add / Edit Member Form -->
+        <form id="member-form" class="grid sm:grid-cols-2 gap-4 bg-slate-900/65 rounded-2xl p-5 border border-slate-700/60">
+          <input type="hidden" id="edit-member-id" />
+          <div class="sm:col-span-2 flex items-center justify-between">
+            <h4 id="member-form-title" class="font-display font-semibold text-cyan-300 text-sm">Add New Member</h4>
+            <button id="cancel-edit-btn" type="button" class="hidden text-xs text-slate-400 hover:text-white underline">Cancel Edit</button>
+          </div>
+          <input id="m-name" type="text" required placeholder="Full Name"
+            class="px-3.5 py-2.5 rounded-xl bg-slate-950/75 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          <input id="m-role" type="text" required placeholder="Role / Expertise"
+            class="px-3.5 py-2.5 rounded-xl bg-slate-950/75 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          <input id="m-email" type="email" required placeholder="Email Address"
+            class="px-3.5 py-2.5 rounded-xl bg-slate-950/75 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          <input id="m-phone" type="text" required placeholder="Phone / WhatsApp (e.g. +919876543210)"
+            class="px-3.5 py-2.5 rounded-xl bg-slate-950/75 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          <textarea id="m-bio" rows="2" placeholder="Short bio..."
+            class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-slate-950/75 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400"></textarea>
+          <button id="save-member-btn" type="submit" class="sm:col-span-2 py-2.5 rounded-xl font-semibold text-white btn-neon text-sm">
+            Save Member
+          </button>
+        </form>
+
+        <!-- Members Table -->
+        <div class="overflow-x-auto">
+          <table class="w-ful<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-medium tracking-wide mb-6 animate-float">
           <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
           Intelligent Systems &bull; Python Engineering &bull; Networking
         </div>
